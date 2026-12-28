@@ -1,0 +1,596 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Social Fabric · GM worksheets</title>
+<style id=paper></style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e4eae7;color:#173c39;font:15px/1.45 system-ui}header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#103e3b;color:white;padding:16px 4vw}header strong,h2{font: bold 26px Georgia}header small{color:#ffbd99}header span{margin-left:auto}main{display:grid;grid-template-columns:295px minmax(0,1fr);max-width:1550px;margin:auto}aside{background:#fbfcf9;padding:24px;min-height:calc(100vh - 72px)}section{padding:24px 3vw;min-width:0}h2{margin:0 0 18px;font-size:21px}label,summary{font-weight:600;font-size:14px;display:block;margin-top:14px}summary{cursor:pointer;color:#115e59}input,button,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #9db1ab;border-radius:5px;padding:8px;max-width:100%}input:not([type=checkbox]),select,textarea{width:100%;margin-top:5px;font-weight:400}textarea{resize:vertical}button{cursor:pointer;font-weight:600;padding:8px 13px}button:hover{box-shadow:0 0 0 2px #80ada7}button:disabled{opacity:.45;cursor:default}button.primary{background:#10645b;color:white;border-color:transparent}button.print{background:#ac4020;color:white;border:0;margin-left:auto}aside button{font-size:13px;padding:7px 9px}.row>*{flex:1}small,p,footer{font-size:13px}p{color:#42605b}details{border-top:1px solid #ccd7d2;margin-top:16px}nav{margin-bottom:16px}footer{margin-top:17px}footer button{font-size:13px}#status{font-weight:600}#err{color:#a52f12}#pages{container-type:inline-size}article{background:white;width:100%;aspect-ratio:var(--ratio);padding:3.5% 4%;box-shadow:0 4px 22px #123a3420;font:1.45cqw Georgia;color:#20302d;display:grid;grid-template-rows:10% 18% 72%}article:not(.active){display:none}
+.title{font:bold 3.65cqw Georgia;border-bottom:.15cqw solid}.group{display:grid;grid-template-columns:1fr 1fr;align-items:center;border-bottom:1px solid}.group div{display:flex;align-items:center}.group b{font:600 1.21cqw system-ui;color:#943b22;width:10cqw}.mesh{display:grid;grid-template-rows:repeat(3,1fr);grid-template-columns:23% 36% 23%;justify-content:space-between;align-items:center}.person,.tie{height:79%;position:relative;display:grid;grid-template-rows:25% 24% 25% 26%;align-items:center}.tie+.person span{padding-left:1cqw}.person{border-top:1px solid #ae5437}.person span{font-size:1.6cqw}.person small{font-size:.87em}.name{border:0;padding:0;font:inherit;background:none;max-width:none}.name:hover{box-shadow:none;text-decoration:underline;color:#943b22}.tie{text-align:center;font-size:1.32cqw;grid-template-rows:55% 15%}.tie span{margin:0 1.3cqw}article span{white-space:nowrap;display:block;min-width:0}article em{font-style:normal;color:#a54828;margin:0 .85cqw}i{border-bottom:1px solid #aab5b0;align-self:end}.tie i{margin:0 12%}.person:after,.tie:after,.tie:before{content:'';position:absolute;top:26%;width:.64cqw;height:.64cqw;border-radius:100%;background:#93472c}.person:after{background:white;border:1px solid #93472c;right:-.4cqw}.tie:before,.tie+.person:after{left:-.4cqw;right:auto}.tie:after{right:-.4cqw}
+.mixNote,.actions,.weight{display:flex;align-items:center;gap:10px}.mixNote{justify-content:space-between;margin-top:6px}.mixNote button{padding:4px 7px}
+dialog{border:0;border-radius:10px;color:inherit;width:min(535px,95vw);padding:22px;max-height:94dvh}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#09242188}dialog h2{margin:0}#sliders{overflow:auto;margin:12px 0;min-height:80px}.weight{margin:0;padding:6px 3px;border-bottom:1px solid #dae4df;font-weight:500;display:grid;grid-template-columns:24% 1fr 11% 15%;gap:2%;overflow-wrap:anywhere}.weight input[type=range]{accent-color:#11655d;padding:0;margin:0;min-width:0}.weight output,.weight small{text-align:right;font-variant-numeric:tabular-nums}.weight small{color:#527168}.actions small{margin-right:auto}
+#manageNames{display:flex;align-items:center;gap:8px;width:100%;margin-top:18px;padding:10px}#manageNames span:last-child{margin-left:auto;color:#12625b}#badge{background:#e4efec;padding:1px 7px;border-radius:10px}
+#entries{overflow:auto;min-height:72px;margin:10px 0;flex:1}#namesDialog{height:min(740px,94dvh)}#scope,#feedback{margin:6px 0;overflow-wrap:anywhere}#entryLabel{margin:4px 0}#entry{display:block}#nameForm .actions{margin-top:8px}#reason{font-size:13px;margin:0;min-width:70px}#feedback{color:#105949;min-height:1.45em}#deleteCampaign{margin-right:auto}.danger{color:#972d16}.entry{display:flex;align-items:center;gap:7px;padding:9px 3px;border-bottom:1px solid #d5e1dd}.entry div{flex:1;overflow-wrap:anywhere;min-width:0}.entry small{display:block;color:#486662}.entry button{padding:5px 8px}#stopEdit{padding:7px 5px}
+@media(max-height:580px){#namesDialog[open]{display:block}#entries{max-height:240px}}
+@media screen and (min-width:851px){section{position:sticky;top:0;align-self:start}aside label{margin-top:10px}}@media screen and (max-width:850px){main{display:flex;flex-direction:column}aside{min-height:auto}header span{display:none}section{padding:14px}nav button{font-size:13px;padding:7px}}
+#pages.two article{padding:3.25% 3.8% 2.6%;grid-template-rows:8% 18% 74%;font-size:1.52cqw}
+.two .title{font-size:2.75cqw}.two .group b{font-size:1.23cqw;width:9cqw;flex-shrink:0}.two .person span{font-size:1.65cqw}.two .person small{font-size:.9em}.two .tie{font-size:1.44cqw}
+.two .mesh{grid-template-columns:24% 38% 24%}.two .person,.two .tie{height:86%}
+.two .person{grid-template-rows:21% 21% 29% 29%}.two .person:after{top:21%}.two .tie{grid-template-rows:52% 24%}.two .tie i{margin:0 7%}
+.two article em{margin:0 .62cqw}
+@media screen{#pages.two{max-width:730px;margin:auto}.two article.paired{display:grid}.two article.active{box-shadow:inset 3px 0 #10645b}.two article:nth-child(even){border-top:1px dashed #acb9b6}}
+@media print{#pages.two article:nth-child(odd){break-after:auto}#pages.two article:nth-child(even){border-top:.45pt dashed #bcc7c3}}
+@media print{header,aside,nav,footer,dialog[open],section>p,#err{display:none}body,main,section,#pages{display:block;margin:0;padding:0;background:white;max-width:none}#pages{width:var(--width)}article,article:not(.active){display:grid;box-shadow:none;break-inside:avoid;break-after:page;height:var(--height);aspect-ratio:auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}article:last-child{break-after:auto}}
+</style>
+<header><svg width="43" height="40" viewBox="0 0 44 40" fill="none" stroke-width="3"><path stroke="#ffb38c" d="M2 8C19 8 23 32 42 32M2 20C20 20 26 8 42 8"/><path stroke="white" d="M2 32C21 32 20 8 29 8M13 8Q24 20 42 20"/></svg><strong>Social Fabric</strong><small>Beta</small><span>Printable NPC worksheets</span></header>
+<main><aside><h2>Campaign</h2>
+<select id=profile aria-label="Campaign"></select>
+<div class=row style="margin-top:8px"><button id=create>New campaign</button><button id=rename>Manage…</button></div>
+<dialog id=campaign aria-labelledby=campaignTitle>
+<form id=campaignForm><h2 id=campaignTitle></h2>
+<label>Campaign name<input id=campaignName required autofocus autocomplete=off></label>
+<p id=campaignHelp></p><div class=actions><button type=button id=deleteCampaign class=danger>Delete</button><button type=button id=cancelCampaign>Cancel</button><button class=primary>Save</button></div></form></dialog>
+<label>Quick start<select id=starter><option value="">Custom combination</option></select></label>
+<label>Population<select id=pack></select></label>
+<small id=fantasyHint>For fantasy games such as D&amp;D and Pathfinder 2e.</small>
+<details id=factionPanel hidden><summary>Campaign factions</summary>
+<p>One per line or comma-separated. Leave empty for the default affiliations.</p>
+<textarea id=factions rows=3 aria-label="Faction names"></textarea><button id=useFactions>Apply factions</button><small id=factionError role=alert></small></details>
+<label><span id=mixTitle>Ancestry mix</span><select id=preset></select></label>
+<div class=mixNote><small id=share></small><button id=edit>Advanced…</button></div>
+<dialog id=editor aria-labelledby=heading><h2 id=heading>Advanced weights</h2>
+<p>Slide left to zero to exclude a group. Percentages show the chance for each suggestion, subject to available names.</p>
+<div class=row><button id=equal>Equal weights</button><button id=zero>Clear all</button><button id=revert>Reset</button></div>
+<div id=sliders></div><div class=actions><small id=total role=status></small><button id=cancel>Cancel</button><button id=apply class=primary>Apply mix</button></div></dialog>
+<label>Setting<select id=setting><option>None</option></select></label>
+<details id=regional><summary>Regional names</summary><label>Human names<select id=region><option>Automatic</option><option>American</option><option>Swedish</option></select></label><small>Automatic follows the setting or population.</small></details>
+<label>Flavour<select id=extra><option>None</option></select></label>
+<div class=row><label>Worksheets<input type=number min=1 max=50 id=count></label><label>Paper<select id=size><option>Letter</option><option>A4</option></select></label></div>
+<label>Print layout<select id=layout><option value="one">One per side · landscape</option><option value="two">Two per side · portrait</option></select></label>
+<small id=estimate></small>
+<button id=manageNames><strong>Blocked names</strong><span id=badge></span><span>Manage…</span></button>
+<dialog id=namesDialog aria-labelledby=namesTitle>
+<h2 id=namesTitle>Blocked names</h2><p id=scope></p>
+<form id=nameForm>
+<label id=entryLabel for=entry>Add names</label>
+<textarea id=entry rows=2 autofocus placeholder="Mara, Jory, Corin" required></textarea>
+<small id=hint>Separate names with commas or new lines.</small>
+<div class=actions><input id=reason placeholder="Optional note, e.g. PC or duke of Ashford" aria-label="Note"><button type=button id=stopEdit hidden>Cancel</button><button id=commit class=primary>Add</button></div>
+</form>
+<p role=status id=feedback></p>
+<input type=search id=search aria-label="Search names and notes" placeholder="Search names and notes">
+<div id=entries></div>
+<div class=actions><small id=tally></small><button id=done>Done</button></div>
+</dialog>
+<label><input type=checkbox id=near> Also skip close spellings</label>
+<button class=primary id=generate style="width:100%;margin-top:18px;font-size:15px">Generate batch</button>
+
+<details><summary>Files &amp; collections</summary><p>Download the current population as a JSON template. Settings and flavours are saved with the campaign. Edit any list, then load it into this campaign.</p><div class=row><button id=template>Save population</button><button id=load>Load population</button></div><p>Campaigns include settings, custom collections and blocked names.</p><div class=row><button id=save>Export campaign</button><button id=restore>Import campaign</button></div><input type=file accept=".json" hidden id=file></details>
+<details><summary>Sources</summary><p>Fantasy name corpus by <a href="https://namingrealm.com/data/">NamingRealm</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Selected given names, regrouped by ancestry and supplemented with original lists.</p></details><p id=storage>Saved locally in this browser. Export a backup before moving the file.</p></aside>
+<section><nav><button id=prev aria-label="Previous sheet">←</button><strong id=position></strong><button id=next aria-label="Next sheet">→</button><button id=roll>↻ Redraw sheet</button><button class=print id=print>Print batch</button></nav>
+<div id=err role=alert></div><div id=pages></div>
+<footer><span id=status role=status></span></footer>
+<p>Click a name to block it and replace it in the preview. On paper, circle any name and descriptor, even across rows. Connect any two people through a relationship. Leave the rest open.</p>
+<p id=printTip></p></section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), split=s=>s.split(/[,\n]/).map(v=>v.trim()).filter(Boolean), words=s=>s.split(' ');
+const base={
+bond:split('Family,Crew,Shared secret,Old school,Faith,Neighbours,Debt,Same trade,Chance,Exile,Friendship,Mutual aid,Grief,Love,Shared home,An oath,Patronage,Tradition'),
+occasion:split('Waiting,Celebrating,Trading,Reuniting,On a break,Hiding,Planning,Mourning,Travelling,Settling up,Leaving,On duty,Rehearsing,A wager,A farewell,Dividing spoils,An apology,Passing time'),
+impulse:split('Close ranks,Recruit,Show off,Keep quiet,Make a sale,Stall,Blame others,Draw a crowd,Share food,Test a rumour,Save face,Pick a fight,Make peace,Flirt,Slip away,Help out,Change seats,Keep score'),
+detail:split('A key,Wet boots,A sealed letter,One glove,Fresh ink,A torn map,A broken cup,A spare seat,A bad cough,A lucky coin,Matching pins,A small dog,A new scar,A borrowed coat,Two rings,A folded bill,A missing tooth,An old song,A list of names,A packed bag'),
+ties:split('Siblings,Old friends,Ex-lovers,Boss / worker,Mentor / pupil,Rivals,Mark / con artist,Neighbours,Accomplices,Cousins,Lovers,Parent / child,Strangers,Host / guest,In-laws,Newlyweds,Idol / fan,Former rivals,Partners,Twins,Creditor / debtor,Guard / charge,Old enemies,Client / agent,Housemates,Pen pals,Heir / spare,Co-workers,Teacher / parent,Secret allies,Owner / tenant,Friends of friends,Buyer / seller,Doctor / patient,Half-siblings,Old flames,Teammates,Local / visitor')
+};
+const fantasy=words('Mara Pell Tavi Orren Bess Corin Jory Sella Fen Idra Nim Vale Aster Brin Tessa Venn Lark Roan Eldra Kest Moss Dara Hollis Kiva Beric Thane Lio Nel Arlen Nessa Merrit Fennel Gannet Sable Wren Imri Ash Rook Petra Lin Tommen Mina Hester Alden Sylvi Jun Rhea Pip Edda Soren Della Niko Bram Willow Iona Kestra Ferris Otto Dima Pella Tam Oda Leda Hal Fara Runa Evin Fox Sedge Kit Nell Orla Clove Cato Silas Zinnia Garnet Tor Skye Beck Jessa Arlo Rune Maeve Teal Daro Lennox Otis Ivo Ada Miri Ansel Fern Tilda Una Cora Corvin Elio Eira Valen Asha Rowan Suri Bay Reed Linnet Willa Bramble Cricket Finch Nettle Poppy Ludo Tess Amos Basil Giles Rose Enna Remy Alder Sorrel Gilly Dawn Beckett Juno Kip Ari Esme Mabel Yara Nori Mal Oren Luka Loam Sabin');
+for(const a of words('Aer Bel Car Del El Far Gar Hal Is Jar Kel Lor Mir Nar Or Per Quin Ren Sal Tor Ul Ver Wyn Zan'))for(const b of words('is en a on eth ia in an ra yn el i us o ar iel um es iah'))fantasy.push(a+b);
+const corpus={"elf": ["Aelindor", "Thalion", "Sylvorn", "Caladorn", "Aerindel", "Faendal", "Thrandir", "Vaelindor", "Alindras", "Erindas", "Calenon", "Thalindor", "Arannis", "Elorin", "Sindelin", "Mirathon", "Galadorn", "Vaeril", "Lithindor", "Aelmorn", "Caelindas", "Thalorin", "Elarion", "Silvorn", "Calindas", "Tharolin", "Vaerindel", "Elindorn", "Calanor", "Thelvorn", "Galandorn", "Galaeron", "Tharandil", "Valindir", "Mirindal", "Sindaron", "Elorandil", "Sindrath", "Maerion", "Silorin", "Norindor", "Lorandil", "Naerion", "Veldorn", "Raelinon", "Maelinor", "Tindarel", "Aerindol", "Miradon", "Galandel", "Vaelorn", "Elomir", "Nalinor", "Raelinath", "Caelorion", "Lirindor", "Thaelindor", "Silaelindor", "Calindel", "Thalindel", "Sindor", "Aelorn", "Aelindir", "Aerindorn", "Aerindas", "Aelion", "Alindel", "Caelwen", "Caelorin", "Caelvorn", "Calorion", "Calandas", "Elowendris", "Elindel", "Elindris", "Galandas", "Galindel", "Thalorn", "Thandor", "Tindariel", "Vaelindris", "Vaelindwen", "Vaelindaris", "Valinwen", "Vaelindel", "Vaelindion", "Wendorin", "Wilaelindor", "Aelindra", "Sylvara", "Caladwen", "Galawen", "Miriel", "Nimloth", "Vaelaris", "Lithindra", "Thalindra", "Elowen", "Sindelia", "Galadris", "Nienwe", "Arathel", "Vorowen", "Calindwen", "Aelaris", "Mirindra", "Caelaris", "Aelandris", "Syelindra", "Thalidwen", "Naerindra", "Mirindwen", "Nindra", "Thalindris", "Arawendis", "Aelariwen", "Thalindwen", "Sindarwen", "Elindwen", "Galorwen", "Sindariel", "Thalinwen", "Caelinwen", "Naerindwen", "Calorindwen", "Aelindris", "Sylvarien", "Galawenis", "Mirielis", "Vaelariwen", "Lithindriel", "Caelwenis", "Thalindrien", "Elowenis", "Sindeliwenis", "Nienwelis", "Arathelwen", "Vorindrien", "Sylindriwen", "Aelarindra", "Caelarindra", "Aelandriswen", "Thalidwenis", "Vaelindriswen", "Naerindrawen", "Valinwenis", "Nindriel", "Thalindriwen", "Arawendiel", "Thalindwenis", "Sindarwenis"], "dwarf": ["Gimrak", "Thordin", "Balrik", "Durnin", "Hagrak", "Brondin", "Torvak", "Durgin", "Aldrik", "Kograk", "Burdak", "Thorgrin", "Bromdin", "Halvrak", "Gordin", "Durnak", "Thorvak", "Bergrak", "Dundin", "Grimrak", "Bodrik", "Korgrin", "Tornak", "Aldrak", "Halgrin", "Durbak", "Thornak", "Bergdin", "Dunrak", "Grimbak", "Aldgrin", "Halvdin", "Bergnak", "Borak", "Dorgak", "Grungak", "Bromrak", "Krumrak", "Bramdin", "Bramrak", "Baldrak", "Bolnak", "Helda", "Birna", "Gudrin", "Thyra", "Astrid", "Helva", "Brynna", "Sigrid", "Alvara", "Dagny", "Brunna", "Gunhild", "Hildra", "Birda", "Gunda", "Astrun", "Helvara", "Brynheld", "Sigruna", "Alva", "Dagrun", "Brana", "Runheld", "Gunnheld", "Hildrun", "Astheld", "Birrun", "Bregna", "Brynja", "Crysta", "Drista", "Helgra", "Borgna"], "orc": ["Gorthak", "Urgash", "Draknok", "Bolgrak", "Mazgrak", "Grombur", "Vorak", "Kargash", "Drognak", "Ragnak", "Gothrak", "Braknar", "Morgrak", "Drakgash", "Kharak", "Gornak", "Murgnak", "Urgrath", "Gorash", "Bolgash", "Maznak", "Grumbak", "Kragnak", "Durbash", "Grakash", "Thraknar", "Drakkash", "Urgrim", "Mazark", "Grothak", "Kragash", "Durnak", "Grakhash", "Khargash", "Drogash", "Ragash", "Gothnak", "Zughrak", "Gorhrak", "Bolgnash", "Mazgnash", "Grumnash", "Kraghrak", "Durbrak", "Grakrak", "Borghrak", "Thraknash", "Gorbrak", "Drakkrak", "Urghrak", "Grombrak", "Vorhrak", "Drognash", "Galrak", "Goruk", "Horuk", "Koruk", "Moruk", "Noruk", "Roruk", "Soruk", "Toruk", "Voruk", "Zagna", "Grasha", "Draka", "Mazgra", "Kragsha", "Graka", "Thraka", "Vogrna", "Bolgra", "Urgsha", "Gornsha", "Mazra", "Gashna", "Dragnara", "Gorthna", "Urgara", "Mazgara", "Gromnara", "Vorakna", "Drognara", "Drakhna", "Gorhna", "Bolgnara", "Grumnara", "Gara", "Hara", "Kara", "Nara", "Rara", "Sara", "Tara", "Vara", "Wara", "Zara", "Gorsha", "Gobna", "Hobna", "Kobna", "Mobna", "Nobna", "Robna", "Sobna", "Tobna", "Vobna"], "tiefling": ["Thax", "Mordeus", "Zyriel", "Pyraxus", "Theron", "Malphas", "Mordvex", "Zyraxis", "Ashthorn", "Pyravel", "Velthorn", "Nythex", "Malpharex", "Vexathorn", "Ashrix", "Velthrex", "Nythorn", "Ashvex", "Pyranthos", "Xanthorn", "Mordaris", "Velaxis", "Morrival", "Mordrix", "Valkorax", "Pyrvex", "Nythral", "Ashkorn", "Xandrel", "Malphor", "Velthrak", "Zyrion", "Thorvex", "Pyraxis", "Nythrex", "Mordren", "Ashvorn", "Velthrion", "Malphrax", "Zyrvex", "Xanthrex", "Pyranth", "Mordath", "Nythvorn", "Ashrath", "Velthral", "Malphorn", "Zyrathorn", "Xantrath", "Pyrvorn", "Mordivex", "Nythivorn", "Ashivorn", "Velthivorn", "Malphurix", "Zyrurix", "Xanthurix", "Pyrurix", "Mordurix", "Nythurix", "Ashurix", "Velthurix", "Malphirix", "Zyririx", "Xanthirix", "Pyririx", "Mordirix", "Nythirix", "Ashirix", "Velthirix", "Malphrix", "Zyrrix", "Xanthrix", "Pyrrix", "Nythrix", "Velthrix", "Zara", "Ashrel", "Velthara", "Xanthe", "Ziphara", "Vexara", "Zylvara", "Pyrexis", "Velthris", "Xaphira", "Ashtrel", "Zyriphara", "Xanthrel", "Nythvex", "Ashindra", "Veltrix", "Pyrindra", "Nythindra", "Velthindra", "Malphrindra", "Zyrindriel", "Xanthrindra", "Pyrindriel", "Mordrindra", "Nythrindra", "Ashrindra", "Velthrindra", "Malphrindriel", "Zyrela", "Xanthela", "Pyrela", "Mordela", "Nythela", "Ashela", "Velthela", "Malphela", "Zyrvela", "Xanthvela", "Pyrvela", "Mordvela", "Nythvela", "Ashvela", "Velthvela", "Malphvela", "Zaraphix", "Ashrelith", "Veltharis", "Xantharis", "Zipharith", "Vexarith", "Ashvornix", "Zylvarith", "Pyrexith", "Velthrith", "Xaphirith", "Ashtrelix", "Zyriphith", "Xanthrith", "Velaxith", "Nythvexith", "Ashindrix", "Morrivarix", "Veltrixis", "Pyrindrix", "Nythindrix", "Velthrindrix"], "dragonborn": ["Arkhan", "Balasar", "Bharash", "Donaar", "Ghesh", "Heskan", "Kriv", "Medrash", "Mehen", "Nadarr", "Pandjed", "Patrin", "Rhogar", "Shamash", "Shedinn", "Tarhun", "Torinn", "Vigrik", "Kravar", "Arkrin", "Balark", "Bharrin", "Donash", "Heskarn", "Krivar", "Medrark", "Tornash", "Vigor", "Arkan", "Balarash", "Bharek", "Donarr", "Krivash", "Medrin", "Nadarsh", "Torkar", "Balashar", "Bharindor", "Heskanar", "Krivorn", "Nadarrik", "Torinash", "Arkhash", "Bharashrin", "Vrakkath", "Vrasharr", "Vrashkor", "Vrekhon", "Vrexath", "Vrixon", "Vrakhar"], "halfling": ["Toby", "Merric", "Oswin", "Cade", "Perrin", "Wendel", "Bret", "Garris", "Nilo", "Largo", "Willo", "Andro", "Ponto", "Fosco", "Bungo", "Falco", "Londo", "Polo", "Odo", "Lobo", "Hamwise", "Fredegar", "Lotho", "Sancho", "Drogo", "Dodinas", "Rufus", "Tolman", "Minto", "Griffo", "Adalard", "Rollo", "Merry", "Pippo", "Tobias", "Cedric", "Aldric", "Wilfred", "Osbert", "Godric", "Edric", "Hildebrand", "Sigbert", "Herewulf", "Leofwin", "Aelbert", "Eadwin", "Goodwin", "Primrose", "Belba", "Camille", "Donna", "Estella", "Lobella", "Mirabelle", "Peony", "Rosamunde", "Salvia", "Celandine", "Daisy", "Poppy", "Willow", "Rosie", "Pearl", "Tansy", "Lavender", "Myrtle", "Amaranth", "Camellia", "Clover", "Cornelia", "Dina", "Dora", "Lily", "Violet", "Iris", "Hazel", "Heather", "Marigold", "Pansy", "Rue", "Sage", "Sorrel", "Wren", "Bryony", "Eglantine", "Fern", "Garnet", "Holly", "Ivy", "Jasmine", "Larkspur", "Meadow", "Nettle", "Olive", "Petal", "Quincy", "Robin", "Sparrow", "Thorn", "Umber", "Velvet", "Wisteria", "Yarrow", "Zinnia", "Brambly", "Dewdrop", "Goldenrod", "Juniper", "Oakmoss"], "gnome": ["Alston", "Alvyn", "Boddynock", "Brocc", "Burgell", "Dimble", "Eldon", "Erky", "Fonkin", "Frug", "Gerbo", "Glim", "Jebeddo", "Kellen", "Namfoodle", "Orryn", "Roondar", "Seebo", "Sindri", "Warryn", "Wrenn", "Zook", "Tinwick", "Craggle", "Dooble", "Flindle", "Grumble", "Humdle", "Inkle", "Jandle", "Krindle", "Nungle", "Undle", "Yungle", "Bibble", "Bimpnottin", "Breena", "Caramip", "Carlin", "Donella", "Duvamil", "Ella", "Ellarian", "Ellyjobell", "Ellywick", "Lilli", "Loopmottin", "Lorilla", "Mardnab", "Nissa", "Nyx", "Oda", "Orla", "Roywyn", "Shamil", "Tana", "Waywocket", "Zanna", "Zimbletrix", "Zinnala"], "goblin": ["Grix", "Skrix", "Zibble", "Nix", "Skitter", "Crunch", "Snikket", "Klatch", "Fizz", "Sprocket", "Grex", "Snark", "Woblix", "Skirrel", "Trixle", "Gronk", "Nibrix", "Gribble", "Griblet", "Snorkle", "Squib", "Drex", "Blixt", "Nibblix", "Griblix", "Snarkle", "Squibble", "Frizz", "Drexle", "Snipple", "Scrattle", "Prattle", "Skreet", "Spree", "Sprax", "Whrizzle", "Nizzle"], "viking": ["Ragnar", "Bjorn", "Leif", "Erik", "Gunnar", "Sigurd", "Olaf", "Ivar", "Halfdan", "Ulf", "Thorvald", "Harald", "Sven", "Magnus", "Asmund", "Ragnvald", "Eirik", "Bjarni", "Gardar", "Helgi", "Orm", "Snorri", "Knut", "Ingvar", "Agnar", "Vidar", "Steinar", "Hrolfr", "Gudmund", "Sigvard", "Haldor", "Thorgrim", "Ormulf", "Hallvard", "Sigbjorn", "Erling", "Hakon", "Torsten", "Styrkar", "Dagfinn", "Eyvind", "Flosi", "Grjotgard", "Havard", "Isleif", "Kolbeinn", "Ljot", "Munan", "Ospak", "Pall", "Rolf", "Sighvat", "Toralv", "Ulvhjort", "Vagn", "Arinbjorn", "Bersi", "Dagr", "Egill", "Finnr", "Grettir", "Hrafn", "Illugi", "Jarizleif", "Ketill", "Ljotr", "Mord", "Njall", "Ottarr", "Rafn", "Skarphedinn", "Teitr", "Vigfus", "Armod", "Broddi", "Dalkr", "Eldgrimr", "Farulfr", "Galtarr", "Hognir", "Ingjald", "Kalfr", "Lodinn", "Modolfr", "Narfi", "Ofeig", "Gunnhildr", "Sigrid", "Freydis", "Astrid", "Ragnhild", "Thyra", "Bodil", "Gudrid", "Ingrid", "Ragnfrid", "Sunniva", "Thora", "Vigdis", "Yrsa", "Alfhild", "Brynhild", "Helga", "Hild", "Jorunn", "Gunhild", "Valdis", "Aesa", "Bergljot", "Dagmaer", "Eivor", "Freygunna", "Gudlaug", "Halldis", "Ingibjorg", "Katla", "Ljufvina", "Midbjorg", "Njarun", "Oddveig", "Ragnvor", "Torhild", "Asdis", "Bjorg", "Dagrun", "Edny", "Fastvi", "Gudrun", "Hallgerd", "Ingunn", "Jorid", "Maeflaedr", "Nidbjorg", "Oddlaug", "Ranveig", "Sigvor", "Thurid", "Unn", "Valgerd", "Arnora", "Bera", "Dalla", "Frida", "Gunna", "Hervor", "Ingrith", "Kolfinna", "Lilja", "Magnhild", "Nanna"], "medieval": ["Aldric", "Brennan", "Cedric", "Dorian", "Edmund", "Fabian", "Gareth", "Hadwin", "Isidore", "Julian", "Kendrick", "Marcus", "Nathaniel", "Oswald", "Percival", "Roland", "Sebastian", "Tristan", "Aldwin", "Bertram", "Evander", "Florian", "Gideon", "Hadrian", "Inigo", "Jasper", "Leander", "Nicanor", "Renaud", "Silvester", "Tobias", "Ulric", "Waldric", "Zacharius", "Alaric", "Baldwin", "Conrad", "Dietrich", "Engelbert", "Friedrich", "Gottfried", "Heinrich", "Ignatius", "Leopold", "Adalbert", "Berthold", "Claus", "Diederik", "Eustace", "Farquhar", "Galahad", "Humphrey", "Iago", "Jocelyn", "Kentward", "Lionel", "Norbert", "Octavian", "Piers", "Ranulf", "Silvain", "Taliesin", "Urien", "Villiers", "Wulfric", "Yorick", "Ambrose", "Bran", "Caradoc", "Dunstan", "Eadric", "Fulke", "Godwin", "Hereward", "Ithel", "Joscelin", "Lachlan", "Maddock", "Ninian", "Owain", "Pryderi", "Rhisiart", "Seisyll", "Tewdrig", "Uchtred", "Vortigern", "Wayland", "Aelred", "Bartholomew", "Caius", "Dafydd", "Emrys", "Finian", "Gruffudd", "Hywell", "Adaline", "Beatrice", "Cecily", "Dorothea", "Eleanor", "Felicity", "Guinevere", "Helena", "Isabeau", "Juliet", "Katharine", "Lisette", "Matilda", "Nerissa", "Ophelia", "Philippa", "Rowena", "Seraphina", "Thomasine", "Ursula", "Viola", "Winifred", "Aldith", "Berengaria", "Constance", "Dionisia", "Edith", "Fleur", "Godelieve", "Hildegard", "Imogen", "Jacqueline", "Kateryn", "Lenora", "Margery", "Nichola", "Odette", "Petronilla", "Radegund", "Sabine", "Theodosia", "Uxia", "Venetia", "Walburga", "Yolande", "Zenobia", "Aelswith", "Brunhilde", "Cunigunde", "Damaris", "Eadgyth", "Frideswide", "Genvieve", "Hawise", "Idonea", "Jutta", "Liutgard", "Mechthild", "Nesta", "Orlanda", "Peregrina", "Richenza", "Sibylla", "Tiphaine", "Udele", "Viviana", "Werburh", "Agathe", "Blanche", "Clotilde", "Dymphna", "Ermengarde", "Flandina", "Gertruda", "Hedwig", "Ingeborg", "Jordana", "Kunhild"]};
+const credit='Fantasy name corpus by NamingRealm — https://namingrealm.com/data/ (CC BY 4.0 https://creativecommons.org/licenses/by/4.0/). Selected given names regrouped by ancestry and supplemented.';
+const traditions={Human:corpus.medieval,Elf:corpus.elf,Dwarf:corpus.dwarf,Goblin:corpus.goblin,Halfling:corpus.halfling,Orc:corpus.orc,Gnome:corpus.gnome,Drakona:corpus.dragonborn,Infernis:corpus.tiefling,Giant:corpus.viking,
+ Clank:words('Cog Bell Rivet Hinge Penny Bolt Spindle Click Wick Chime Bracket Nickel Brass Pin Thimble Tock Ratchet Copper Latch Crank Gauge Dial Stitch Key Sprocket'),
+ Faun:words('Pip Sorrel Tansy Fennel Ash Bryn Juniper Bracken Clover Moss Rowan Fern Heath Laurel Lark Basil Reed Puck Willow Rye Sage Cricket Briar Thorn'),
+ Faerie:words('Flicker Glint Pollen Thistle Dusk Dew Spark Moth Peaseblossom Thimble Starling Briar Fizz Whisper Gossamer Lumen Poppy Myrtle Mist Wisp Gleam Plum'),
+ Fungril:words('Morel Cap Veil Puff Truffle Amanita Spore Gill Agaric Enoki Bolete Button Chanterelle Inkcap Puffball Oyster Shelf Loam Rust Lichen Birch Shaggy'),
+ Firbolg:words('Alder Fen Barrow Oak Rowan Flint Dell Hazel Clay Arlo Briar Brook Sage Gale Elm Pine Bramble Linden Heath Moss Fern Reed'),
+ Galapa:words('Koro Talu Omi Calo Tamar Olo Numa Mora Tono Malo Uru Kona Daro Osa Sula Kiri Tala Remu Toru Nilo Ora Kai'),
+ Katari:words('Saffra Mirri Kasi Nara Jori Rajan Savri Tavi Risha Kesh Miri Vasha Yara Rumi Zuri Suri Kira Vesh Niko Tari Zara Sora'),
+ Ribbet:words('Pond Kip Bog Hopper Reed Gulp Moss Fen Ripple Tad Brook Pebble Rush Minnow Splash Lilly Puddle Pip Chirp Mud Peep Rain'),
+ Simiah:words('Kavi Taro Nima Solu Riko Pavi Mako Lani Kito Vira Sumi Rami Piri Arun Juno Koa Aru Iko Rani Tama Sami Nori')};
+const builtins=[
+{...base,title:'Generic fantasy',names:fantasy,mix:words('Human Human Human Elf Dwarf Goblin Faun Halfling Orc Gnome')},
+{...base,title:'Daggerheart',names:fantasy,mix:words('Clank Drakona Dwarf Elf Faerie Faun Firbolg Fungril Galapa Giant Goblin Halfling Human Infernis Katari Orc Ribbet Simiah')},
+{...base,title:'Contemporary',names:words('Alex Sam Noor Jordan Lee Casey Riley Chris Eva Mina Rosa Taylor Grace Emma Jamil Jamie Asha Ben Iris Vera Theo Lucy James Maya Amy Zara Javier Jun Devon Ellis Kay Drew Robin Tom Amir Ali Holly Bea Mo Felix Imani Tess Maria Vic Nina John Mary Jude Sofia Marco Ana Jay Remi Dean Zoe Ethan Ravi Ash Pia Blake Nora Daniel Louis Finn Charlie Owen Liam Pat Max Kai Yasmin Nia Adam Sue Jo Erin Luis Ella Jess Jayden Olivia Aaron Dan Will Cole Eve Paul Uma Ed Josh Roy Henry Clara Leah Matt Izzy Lena Jade Nate Ryan Liv Meg Nick Kate Liam Morgan Simon Kim Rafael Dana Kira Rowan Frances Terry June Frank Harper Mia'),mix:words('Driver Teacher Student Artist Nurse Clerk Baker Cook Mechanic Retired Lawyer Musician Builder Writer Guide')}
+];
+for(const v of builtins.slice(0,2)){
+ v.byType=Object.fromEntries([...new Set(v.mix)].map(k=>[k,traditions[k]]));v.credit=credit
+}
+const extras={'Seafaring':{bond:'Shipmates,Same port,Lost at sea',occasion:'Shore leave,Signing on,Low tide',impulse:'Watch the sky,Find a berth,Boast',detail:'Salt stains,A brass hook,Knotted rope',ties:'Captain / cook,Shipmates,Skipper / pilot'},Underworld:{bond:'A cover story,Blackmail,Old gang',occasion:'A handoff,Laying low,A payoff',impulse:'Check exits,Hide evidence,Lie',detail:'False papers,A bent pick,Loaded dice',ties:'Fence / thief,Spy / handler,Informants'},'City life':{bond:'Same street,City guild,Daily commute',occasion:'Market day,Shift change,A parade',impulse:'Haggle,Gossip,Cut in line',detail:'A street map,A permit,A handbill',ties:'Landlord / tenant,Shop rivals,Regular / clerk'}};
+extras['Victorian Gothic']={
+ bond:'Parish,Shared lodgings,Inheritance,Old scandal,The society,Same mill,Family honour,A bequest',
+ occasion:'High tea,A wake,Last train,Payday,A séance,Visiting hours,Reading a will,Sunday stroll,The matinée',
+ impulse:'Save face,Keep decorum,Trade gossip,Hide a stain,Tip the porter,Check the time,Seek a witness,Snub a rival',
+ detail:'Calling card,Black veil,Telegram,Pocket watch,Train ticket,Laudanum,A damp paper,Gas bill,Silver locket,A hatpin',
+ ties:'Ward / guardian,Valet / master,Heirs,Landlady / lodger,Author / editor,Factory hands,Medium / sitter,Parishioners,Debutantes,Doctor / nurse,Pen friends,Chaperone / ward'
+};
+const victorian=words('Ambrose Beatrice Edmund Florence Percival Winifred Silas Constance Algernon Ada Arthur Alfred Augusta Agnes Archibald Adelaide Bernard Blanche Basil Clara Cyril Cora Cecil Clementine Dorothea Edgar Edith Edwin Eleanor Eliza Ernest Esther Ethel Euphemia Evelyn Francis Frances George Grace Harriet Henry Hester Horace Hugo Ivy Jasper Joseph Josephine Lawrence Louisa Lucy Lionel Mabel Matilda Millicent Nell Nellie Oscar Opal Phoebe Phineas Prudence Reginald Rosamund Rupert Sidney Sybil Thomas Violet Walter Wilfred William Ada Alma Elsie Elspeth Isobel Nora Felix Tobias Elsie Walter Albert Alice Maud Pearl Arthur Frederick Mary Charles Caroline Emmeline Rose Jane Frances Marion Lydia Herbert Henry Letitia');
+// Settings supply period details and human names. Flavours supply motives and complications.
+const settings={'Victorian Gothic':extras['Victorian Gothic']};
+delete extras['Victorian Gothic'];
+function prompts(bond,occasion,impulse,detail,ties){
+ return {bond,occasion,impulse,detail,ties}
+}
+settings['Industrial fantasy']=prompts(
+ 'Dock ward,Union dues,Same shift,Canal folk,Factory debt,Old regiment,Shared lodgings',
+ 'Shift change,Fog delay,Lockdown,Pay night,A strike,Bell toll,Blackout',
+ 'Dodge the watch,Check the seals,Save fuel,Hide a cough,Bar the door,Trade favours',
+ 'Brass token,Blue soot,Oilskin map,Cracked lens,Cold ashes,Caged spark,Salt circle',
+ 'Canal rivals,Old shipmates,Union allies,Bell keepers,Shift mates,Factory hands,Watch recruits,Street cousins');
+settings['Jazz Age']=prompts(
+ 'Dance hall,Radio club,Old money,Press corps,College days,Boarding house,Choir',
+ 'Last train,Matinée,Opening night,A broadcast,Tea dance,Motor trouble,Sunday brunch',
+ 'Flag a cab,Get a quote,Pass a note,Call ahead,Ask for a dance,Buy a round',
+ 'Hatpin,Press pass,Wire photo,Matchbook,Silk stocking,Ticket stub,Flask,Sheet music',
+ 'Bandmates,Bridge partners,Club regulars,Radio fans,Old classmates,Roommates,Dance partners,Choir rivals');
+const suburbs=prompts(
+ 'Bus route,Bike trail,Same block,School play,Rink regulars,Swim club,Arcade',
+ 'Last bus,Blackout,Movie night,Game day,Garage sale,Power cut,First snow',
+ 'Find a phone,Keep the tape,Beat curfew,Blame the dog,Call home,Get a lift',
+ 'Cassette,Walkie-talkie,Bike lock,Arcade token,TV guide,Mixtape,Floppy disk,Film roll',
+ 'Bus buddies,Next door,Arcade rivals,Same street,Bandmates,Teammates,Family friends,Pen pals');
+settings['Present day']=prompts(
+ 'Group chat,Carpool,Shared flat,Book club,Dog park,Office floor',
+ 'Coffee break,Delayed flight,Food delivery,Open mic,Pickup time,Lost phone',
+ 'Find a charger,Check the feed,Call a ride,Go offline,Share a photo,Split the bill',
+ 'Cracked screen,Key fob,Earbuds,QR code,Power bank,Parking app',
+ 'Online friends,Flatmates,Team captains,Co-hosts,Old neighbours,Travel buddies');
+settings['1980s suburbia']=suburbs;
+const swedishSuburbs={...suburbs,occasion:'Last ferry,Midsummer,School break,Lucia concert,First snow,Hockey night,Sauna night',detail:'Ferry pass,Cassette,Skate guard,Sled rope,Bike light,Keyring,Radio kit'};
+extras['Criminal intrigue']=prompts(
+ 'Bad debt,Shared alibi,A score,Old crew,Protection,A double-cross,One witness',
+ 'Handoff,Payoff,A diversion,Dividing loot,Laying low,Stakeout,An exchange',
+ 'Check exits,Test loyalty,Hide evidence,Signal a friend,Shift blame,Buy silence,Mark a target',
+ 'Bent pick,False papers,Marked coin,Spare key,Split seal,Loaded dice,Cut purse,Black ledger',
+ 'Lookouts,Fence / thief,Spy / handler,Rival crews,Fixer / client,Cellmates,Informants,Old partners,Decoy / lookout');
+extras['Cosmic horror']=prompts(
+ 'Same dream,Missing time,An expedition,The last heir,Shared dread,A promise,One witness',
+ 'An eclipse,A reading,A vigil,Excavation,A return,An unveiling,Low tide',
+ 'Avoid mirrors,Count again,Deny the smell,Keep awake,Stop the tune,Hide a tremor,Compare dreams',
+ 'Warm stone,Blank photo,Salt crust,Odd shadow,Extra chair,Wrong date,Hollow tooth,Fresh gills',
+ 'Last witnesses,Fellow patients,Distant kin,Correspondents,Survivors,Guide / guest,Secret converts,Lost twins,True believers');
+extras['Strange science']=prompts(
+ 'Radio club,Shared signal,An accident,A prototype,One sighting,Lost hour,Secret base',
+ 'Field test,Signal hunt,A countdown,An outage,A dare,First contact,False alarm',
+ 'Try it again,Hide the proof,Follow the hum,Take readings,Get closer,Prove a theory,Find the source',
+ 'Warm battery,Iron dust,Odd tracks,Blank tape,Hot snow,Dead birds,Spare part,Red static',
+ 'Co-inventors,Test subjects,Rival theorists,Lab partners,First witnesses,Radio friends,Code breakers,Co-pilots,Sceptic / believer');
+const period={
+ 'Victorian Gothic':victorian,
+ 'Industrial fantasy':words('Vey Sabra Flint Myra Wick Orlo Della Cinder Joss Voss Marn Cress Iria Hester Raff Vale Moss Ada Brin Kest Rill Esme Soot Tallow Kit Nessa Cole Ash Nell Crow Len Silas Pike Rune Bell Orrin Tilda Bram Rook Elin Gant Wren Vella Tess Copper Lark Ivo Lyra Tar Vesper Garrick Corra Arno Osric Maris Red Fen Ada Dusk Cleo'),
+ 'Jazz Age':words('Agnes Albert Alice Alonzo Amos Arthur Beatrice Bernard Bessie Calvin Cecil Charles Clara Clarence Clyde Cora Daisy Delia Dorothy Earl Edith Edward Eleanor Elsie Ernest Esther Ethel Evelyn Felix Florence Frank Fred George Gladys Grace Harold Harry Hazel Helen Henry Herman Ida Irene Jack James Joseph Josephine June Lillian Louis Louise Lucille Lucy Mae Mabel Margaret Marie Martha Mary Max Minnie Myrtle Nellie Oliver Oscar Pearl Percy Raymond Robert Rose Ruth Samuel Stella Theodore Thomas Vera Violet Walter Will Winifred Zora'),
+ '1980s US suburbs':words('Amy Jason Jessica Michael Christopher Jennifer David Sarah Brian Lisa Heather Kevin Eric Nicole Jenny Chris Matt Amanda Daniel Katie Kelly Michelle Josh Ryan Melissa Mark Angela Stephanie Sean Justin Lauren Becky Megan Kim Tim Scott Paul Tracy Laura Jamie Julie Aaron Adam Alison Rachel Tony Todd Karen Eddie Stacy Heather Andrea Shannon Mike Monica Tina Ben Derek Marcus Dawn Ricky Alex Corey Jamal Luis Victor Carlos Maria Sandra Juan Annie Vanessa April'),
+ '1980s Swedish suburbs':words('Anna Johan Maria Erik Karin Anders Sara Fredrik Jenny Peter Linda Magnus Malin Daniel Emma Mikael Sofia Jonas Åsa Martin Camilla Mattias Helena Niklas Elin Henrik Johanna Andreas Frida Lars Lisa Per Sandra Tobias Annika Patrik Susanne David Cecilia Johan Lena Karl Jenny Gustav Åke Mats Björn Ida Oskar Linnea Håkan Elsa Maja Ulrika Nils Ingrid Jan Tomas Ebba Hanna Jesper Axel Emma Erik Malte Stina Sven Lotta Kalle Sanna')
+};
+builtins[2].descriptor='Occupation';
+const children={
+ bond:split('Same class,Secret club,Bus stop,Neighbours,Siblings,Detention,A pact,Treehouse,Shared route,Camp friends'),
+ occasion:split('Skipping class,Sleepover,After school,Birthday,Hiding out,A race,Trading cards,Lost pet,Waiting for Mum'),
+ impulse:split('Impress a friend,Hide from adults,Show a trick,Make a dare,Get even,Tell a joke,Keep a secret,Protect a friend'),
+ detail:split('One mitten,Bent wheel,Stolen key,Lunch money,Secret map,Pet frog,Grass stains,Hidden note,Loose tooth'),
+ ties:split('Best friends,Cousins,Secret crush,Step-siblings,Classmates,Teammates,Ex-friends,Twins,Bus buddies,Neighbour kids,Club rivals,Partners in crime,Lab partners,Bully / target,Older / younger,Camp friends,Pen pals')
+};
+builtins.push(
+ {...base,title:'City factions',descriptor:'Affiliation',names:period['Industrial fantasy'],mix:split('Dockers,City watch,Lamplighters,Couriers,Foundry,Smugglers,Temple,Brokers,Boat crews,Free agents'),ties:split('Rival agents,Handler / spy,Old comrades,Debtor / lender,Patron / client,Street rivals,Informants,Partners,Old friends,Ex-lovers,Siblings,Shared patron,Double agents,Cousins,Neighbours,Old enemies,Boss / worker')},
+ {...base,title:'Investigators & locals',descriptor:'Occupation',names:period['Jazz Age'],mix:split('Reporter,Doctor,Librarian,Driver,Detective,Clerk,Nurse,Student,Professor,Porter,Photographer,Antiquarian,Mechanic,Waiter,Pianist,Archivist,Lawyer,Caretaker'),ties:split('Source / reporter,Doctor / patient,Old friends,Siblings,Colleagues,Rival scholars,Guide / visitor,Pen pals,Clerk / client,Host / guest,Neighbours,Editor / writer,Tutor / pupil,Cousins,Old flames,Roommates')},
+ {...children,title:'School kids',descriptor:'Age',names:period['1980s US suburbs'],mix:split('Age 10,Age 11,Age 12,Age 13,Age 14,Age 15')}
+);
+const starters=[
+ ['Generic fantasy',0,'None','None'],
+ ['Gothic fantasy',0,'Victorian Gothic','None'],
+ ['Swashbuckling fantasy',0,'None','Seafaring'],
+ ['Crime & intrigue',3,'Industrial fantasy','Criminal intrigue'],
+ ['Investigative horror',4,'Jazz Age','Cosmic horror'],
+ ['Contemporary',2,'Present day','None'],
+ ['Coming of age',5,'Present day','None'],
+ ['Retro science fiction',5,'1980s suburbia','Strange science']
+];
+period['Present day']=builtins[2].names;
+period['1980s suburbia']=period['1980s US suburbs'];
+for(const [title] of starters)$('starter').add(new Option(title,title));
+for(const title of Object.keys(settings))$('setting').add(new Option(title,title));
+for(const title of Object.keys(extras))$('extra').add(new Option(title,title));
+function migrateLayers(q){
+ if(!['Swedish','American'].includes(q.region))q.region='Automatic';
+ if(q.setting==='1980s Swedish suburbs'||q.setting==='1980s US suburbs'){
+  q.region=q.setting.includes('Swedish')?'Swedish':'American';q.setting='1980s suburbia'
+ }
+ if(q.layers===1)return;
+ // Three new populations precede the old user-defined collections.
+ if(q.pack>=3)q.pack+=3;
+ if(Array.isArray(q.distributions)&&q.distributions.length>3)q.distributions.splice(3,0,null,null,null);
+ q.setting=q.extra==='Victorian Gothic'?'Victorian Gothic':'None';
+ if(q.extra==='Victorian Gothic')q.extra='None';
+ q.layers=1
+}
+const fresh=()=>({region:'Automatic',layers:1,setting:'None',title:'Default',pack:0,extra:'None',count:4,layout:'two',size:'Letter',block:'',near:false,mix:builtins[0].mix.join(', '),custom:[]});
+let db={current:0,list:[fresh()]},batch=[],index=0,dirty=true;
+const key='social-fabric.beta.1',p=()=>db.list[db.current],packs=()=>builtins.concat(p().custom),pack=()=>{
+ const v=packs()[p().pack];
+ return v===builtins[3]&&p().factions?.length?{...v,mix:p().factions}:v
+};
+function warn(){$('storage').textContent='Local storage unavailable. Export a campaign to keep changes.'}
+try{db=JSON.parse(localStorage.getItem(key))||db}catch{warn()}
+db.list.forEach(migrateLayers);
+function persist(){for(const profile of db.list){delete profile.issued;delete profile.avoid}try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}
+}
+const fields=['pack','setting','region','extra','count','size','near'];function menu(id,list,n){$(id).replaceChildren(...list.map((v,i)=>new Option(v.title,i)));$(id).value=n}
+function layersUI(){
+ $('fantasyHint').hidden=p().pack!==0;
+ $('regional').hidden=p().pack>=builtins.length;
+ $('regional').querySelector('summary').textContent=p().region==='Automatic'?'Regional names':'Regional names · '+p().region;
+ $('factionPanel').hidden=p().pack!==3;
+ $('factions').value=(p().factions||[]).join('\n');
+ $('factionError').textContent='';
+ $('starter').value=starters.find(([,i,s,f])=>p().pack===i&&p().setting===s&&p().extra===f)?.[0]||''
+}
+$('starter').onchange=e=>{
+ const preset=starters.find(a=>a[0]===e.target.value);if(!preset)return;
+ const [,i,setting,extra]=preset;
+ Object.assign(p(),{pack:i,setting,extra});p().mix=pack().mix.join(', ');
+ sync()
+};
+$('useFactions').onclick=()=>{
+ const names=[...new Set(split($('factions').value))];
+ if(names.some(n=>n.length>30)){$('factionError').textContent='Keep each affiliation under 31 characters.';return}
+ p().factions=names;p().mix=pack().mix.join(', ');delete p().distributions[3];
+ layersUI();setupMix();change()
+};
+function twoUp(){return p().layout!=='one'}
+function estimate(){
+ const n=Math.ceil(Number($('count').value)/(twoUp()?2:1));
+ $('estimate').textContent=n>0?n+' printed side'+(n===1?'':'s')+' · '+Math.ceil(n/2)+' sheet'+(n>2?'s':'')+' double-sided':'';
+ $('printTip').textContent=(twoUp()?'Print portrait, one page per side. For double-sided printing, flip on the long edge.':'Print landscape.')+' Use 100% scale and turn off browser headers and footers.'
+}
+$('layout').onchange=()=>{p().layout=$('layout').value;persist();render()};
+function sync(){
+ $('layout').value=twoUp()?'two':'one';
+ menu('profile',db.list,db.current);menu('pack',packs(),p().pack);
+ for(const id of fields)$(id)[$(id).type==='checkbox'?'checked':'value']=p()[id];
+ normalizeList();layersUI();setupMix();persist();batch=[];index=0;generate()
+}
+function change(){dirty=true;document.querySelectorAll('.name').forEach(b=>b.disabled=true);persist();$('err').textContent='';$('status').textContent='Settings changed. Generate a new batch to apply.';buttons()}
+for(const id of fields)$(id).oninput=()=>{
+ const e=$(id);p()[id]=e.type==='checkbox'?e.checked:id==='pack'?+e.value:e.value;
+ if(['pack','setting','region','extra'].includes(id))layersUI();
+ if(id==='pack'){p().mix=pack().mix.join(', ');setupMix()}
+ change()
+};
+// Same geometric ladder as Zayble's campaign weightScale.
+const ladder=[0,1,1.2,1.5,2,2.5,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,120,150,200,250,300,400,500,600,800,1000];
+let labels=[],draft=[];
+const config=()=>p().distributions[p().pack];
+const sum=a=>a.reduce((v,w)=>v+w,0);
+const percent=(w,total)=>!w?'0%':w/total<.001?'<0.1%':+(100*w/total).toFixed(1)+'%';
+function weights(){
+ const {mode,custom}=config();
+ if(mode==='advanced')return custom;
+ if(mode==='collection')return labels.map(t=>5*pack().mix.filter(x=>x===t).length);
+ const unit=Math.min(5,Math.floor(1000/Math.max(1,3*(labels.length-1)))||1);
+ return labels.map((_,i)=>mode===String(i)?Math.min(1000,unit*Math.max(1,3*(labels.length-1))):unit)
+}
+function setupMix(){
+ const q=p(),v=pack(),legacy=split(q.mix);
+ if(!Array.isArray(q.distributions))q.distributions=[];
+ let c=config();
+ const migrating=!c&&legacy.length&&q.mix!==v.mix.join(', ');
+ labels=[...new Set([...v.mix,...(migrating?legacy:Array.isArray(c?.labels)?c.labels.filter(x=>typeof x==='string'):[])])];
+ const human=labels.findIndex(x=>x.toLowerCase()==='human');
+ const fallback=human>=0?String(human):'collection';
+ const options=[['collection','Collection default'],['even','Even mix'],...labels.map((x,i)=>[String(i),x+' dominant']),...(c?.saved?[['advanced','Saved mix']]:[]),['edit','Advanced…']];
+ if(!c||!options.some(([k])=>k===c.mode)||!Array.isArray(c.custom)||c.custom.length!==labels.length||!c.custom.every(x=>Number.isFinite(x)&&x>=0&&x<=1000)||!sum(c.custom)){
+  c=q.distributions[q.pack]={mode:migrating?'advanced':fallback,saved:!!migrating,labels,custom:migrating?labels.map(x=>legacy.filter(t=>t===x).length):labels.map(()=>5)};
+ }
+ $('mixTitle').textContent=(v.descriptor||'Ancestry')+' mix';
+ $('preset').replaceChildren(...options.map(([key,title])=>new Option(title,key)));
+ displayMix()
+}
+function displayMix(){
+ const w=weights(),max=Math.max(...w),n=w.indexOf(max);
+ $('preset').value=config().mode;
+ $('share').textContent=w.every(x=>x===max)?percent(max,sum(w))+' each':labels[n]+' '+percent(max,sum(w))
+}
+$('preset').onchange=e=>{
+ const mode=e.target.value;
+ if(mode==='edit'){openEditor();return}
+ config().mode=mode;displayMix();change()
+};
+function updateShares(){
+ const total=sum(draft);
+ [...$('sliders').children].forEach((row,i)=>{
+ const w=draft[i];
+ row.querySelector('small').textContent=w;
+ row.querySelector('output').textContent=percent(w,total);
+ row.querySelector('input').setAttribute('aria-valuetext',w+' • '+percent(w,total))
+ });
+ $('apply').disabled=!total;
+ $('total').textContent=total?draft.filter(Boolean).length+' included':'Choose at least one'
+}
+function sliders(values){
+ draft=values.slice();$('sliders').replaceChildren();
+ labels.forEach((name,i)=>{
+ const row=el($('sliders'),'label','weight',name);
+ const input=el(row,'input');input.type='range';input.min=0;input.max=ladder.length-1;
+ input.value=ladder.reduce((j,x,k)=>Math.abs(x-draft[i])<Math.abs(ladder[j]-draft[i])?k:j,0);
+ input.setAttribute('aria-label',name);
+ input.oninput=()=>{draft[i]=ladder[+input.value];updateShares()};
+ el(row,'small');el(row,'output')
+ });updateShares()
+}
+function openEditor(){
+ $('preset').value=config().mode;
+ sliders(weights());$('editor').showModal();$('sliders').scrollTop=0
+}
+$('edit').onclick=openEditor;
+$('equal').onclick=()=>sliders(labels.map(()=>5));
+$('zero').onclick=()=>sliders(labels.map(()=>0));
+$('revert').onclick=()=>sliders(weights());
+$('cancel').onclick=()=>$('editor').close();
+$('apply').onclick=()=>{
+ Object.assign(config(),{mode:'advanced',saved:true,custom:draft.slice()});
+ $('editor').close();setupMix();change()
+};
+$('profile').onchange=e=>{db.current=+e.target.value;sync()};
+function add(v){while(db.list.some(o=>o.title===v.title))v.title+=' copy';db.current=db.list.push(v)-1;sync()}
+let creating=false;
+function campaignForm(isNew){
+ creating=isNew;
+ $('campaignTitle').textContent=isNew?'New campaign':'Manage campaign';
+ $('campaignName').value=isNew?'':p().title;
+ $('campaignName').setCustomValidity('');
+ $('campaignHelp').textContent=isNew?'Starts with default settings and an empty blocklist.':'Settings, custom collections and blocked names are saved together in this browser.';
+ $('deleteCampaign').hidden=isNew;
+ $('campaign').showModal();$('campaignName').select()
+}
+$('create').onclick=()=>campaignForm(true);
+$('rename').onclick=()=>campaignForm(false);
+$('cancelCampaign').onclick=()=>$('campaign').close();
+$('campaignName').oninput=e=>e.target.setCustomValidity('');
+$('campaignForm').onsubmit=e=>{
+ e.preventDefault();
+ const input=$('campaignName'),title=input.value.trim();
+ if(!title||db.list.some((v,i)=>(creating||i!==db.current)&&v.title.toLowerCase()===title.toLowerCase())){
+  input.setCustomValidity(title?'That campaign already exists.':'Enter a campaign name.');input.reportValidity();return
+ }
+ $('campaign').close();
+ if(creating)add({...fresh(),title});
+ else{p().title=title;menu('profile',db.list,db.current);persist()}
+};
+$('deleteCampaign').onclick=()=>{
+ if(creating||!confirm('Delete “'+p().title+'” and its settings, custom collections and blocked names from this browser? This cannot be undone.'))return;
+ $('campaign').close();db.list.splice(db.current,1);if(!db.list.length)db.list.push(fresh());
+ db.current=Math.min(db.current,db.list.length-1);sync()
+};
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function similar(a,b){
+ if(a===b)return true;
+ if(Math.min(a.length,b.length)<3||Math.abs(a.length-b.length)>1)return false;
+ if(a.length>b.length)return similar(b,a);
+ let i=0;while(a[i]===b[i])i++;
+ return a.slice(i+(a.length===b.length?1:0))===b.slice(i+1)
+}
+function shuffle(a){a=[...a];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function dealer(previous){
+ const q=p(),v=pack(),w=weights(),mix=labels.filter((_,i)=>w[i]>0),ban=split(q.block).map(norm).filter(Boolean);
+ if(!mix.length)throw Error('Enter at least one ancestry or descriptor.');
+ const periodNames=q.pack>=builtins.length?null:q.region==='Swedish'?period['1980s Swedish suburbs']:q.region==='American'?period['1980s US suburbs']:period[q.setting],seen=new Set(previous.map(norm)),pools=new Map();
+ for(const type of new Set(mix)){
+ const k=Object.keys(v.byType||{}).find(t=>norm(t)===norm(type));
+ const source=k?v.byType[k]:v.names;
+ const names=periodNames&&(k==='Human'||(q.pack>=2&&q.pack<builtins.length))?periodNames:source;
+ pools.set(type,shuffle(names.map(name=>({name,id:norm(name)})).filter(({id})=>id&&!ban.some(b=>matches(id,b)))));
+ }
+ // Draw ancestry before considering reuse across sheets. A short list
+ // should not lose its share just because all its names appeared earlier.
+ return (taken,preferred)=>{
+ const available=mix.filter(type=>pools.get(type).some(x=>!taken.has(x.id)));
+ if(available.length){
+ const weight=t=>w[labels.indexOf(t)];
+ let target=Math.random()*sum(available.map(weight));
+ const type=available.includes(preferred)?preferred:available.find(t=>(target-=weight(t))<0)||available.at(-1);
+ const pool=pools.get(type);
+ let i=pool.findIndex(x=>!taken.has(x.id)&&!seen.has(x.id));
+ if(i<0)i=pool.findIndex(x=>!taken.has(x.id));
+ const [entry]=pool.splice(i,1);pool.push(entry);taken.add(entry.id);seen.add(entry.id);
+ return {type,name:entry.name}
+ }
+ throw Error('Need 12 unblocked names for one sheet. Expand the mix or shorten the blocklist.')
+ }
+}
+
+function make(deal){
+ const setting=p().setting==='1980s suburbia'&&p().region==='Swedish'?swedishSuburbs:settings[p().setting];
+ const layers=[setting,extras[p().extra]].filter(Boolean),taken=new Set(),pairs=[],population=pack();
+ for(let i=0;i<12;i++)pairs.push(deal(taken));
+ function pick(k,n){
+ const selected=new Set();
+ for(const layer of layers){
+  const options=shuffle(split(layer[k])).filter(x=>!selected.has(x));
+  const count=n===9?3:1;
+  for(const x of options.slice(0,count))selected.add(x)
+ }
+ for(const x of shuffle(population[k])){if(selected.size===n)break;selected.add(x)}
+ return shuffle(selected)
+ }
+ return {pairs,groups:['bond','occasion','impulse','detail'].map(k=>pick(k,3)),ties:pick('ties',9)}
+}
+const currentNames=()=>batch.flatMap(s=>s.pairs.map(x=>x.name));
+// Keep the original text field compatible with previously exported campaigns.
+function blocked(){
+ const notes=new Map(Array.isArray(p().notes)?p().notes.filter(x=>Array.isArray(x)&&typeof x[1]==='string'):[]);
+ const names=new Map();
+ for(const name of split(p().block)){
+  const id=norm(name);
+  if(id&&!names.has(id))names.set(id,{id,name,note:notes.get(id)||''})
+ }
+ return [...names.values()]
+}
+function writeList(rows){
+ p().block=rows.map(r=>r.name).join(', ');
+ p().notes=rows.filter(r=>r.note).map(r=>[r.id,r.note]);
+ $('badge').textContent=rows.length
+}
+function normalizeList(){writeList(blocked())}
+function matches(id,b){
+ return (' '+id+' ').includes(' '+b+' ')||p().near&&[id,...words(id)].some(w=>similar(w,b))
+}
+function saveList(rows){
+ writeList(rows);persist();
+ if(dirty)return;
+ try{
+ const deal=dealer(currentNames());
+ let replaced=0;
+ batch=batch.map(s=>{
+  const taken=new Set(s.pairs.map(x=>norm(x.name)));
+  const pairs=s.pairs.map(x=>{
+   if(!rows.some(r=>matches(norm(x.name),r.id)))return x;
+   replaced++;return deal(taken,x.type)
+  });
+  return {...s,pairs}
+ });
+ if(replaced)render();
+ $('status').textContent=replaced?'Replaced '+replaced+' blocked suggestions.':'Blocklist updated.'
+ }catch(e){
+ batch=[];index=0;dirty=true;render();$('err').textContent=e.message;$('status').textContent='Blocklist updated. Generate a new batch after adjusting the mix or list.'
+ }
+}
+function reserve(sheet,i){
+ if(dirty)return;
+ const name=sheet.pairs[i].name;
+ if(confirm('Block '+name+' in “'+p().title+'” and replace matching suggestions?')){
+  saveList([...blocked(),{name,id:norm(name),note:''}])
+ }
+}
+let editing=null;
+function editName(row){
+ editing=row?.id||null;
+ $('entry').value=row?.name||'';$('reason').value=row?.note||'';
+ $('entryLabel').textContent=row?'Edit name':'Add names';
+ $('hint').textContent=row?'Enter one name.':'Separate names with commas or new lines.';
+ $('commit').textContent=row?'Save':'Add';$('stopEdit').hidden=!row;
+ $('feedback').textContent='';$('entry').focus()
+}
+function listNames(){
+ const rows=blocked(),q=norm($('search').value);
+ const found=rows.filter(r=>norm(r.name+' '+r.note).includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+ $('entries').replaceChildren();
+ $('tally').textContent=found.length+' of '+rows.length+' blocked';
+ if(!found.length)el($('entries'),'p','',rows.length?'No matches.':'No blocked names yet. Add a PC or an important NPC above.');
+ for(const r of found){
+  const item=el($('entries'),'div','entry'),label=el(item,'div');
+  el(label,'strong','',r.name);if(r.note)el(label,'small','',r.note);
+  const edit=el(item,'button','','Edit'),remove=el(item,'button','danger','Remove');
+  edit.setAttribute('aria-label','Edit '+r.name);remove.setAttribute('aria-label','Remove '+r.name);
+  edit.onclick=()=>editName(r);
+  remove.onclick=()=>{
+   if(!confirm('Allow '+r.name+' again in “'+p().title+'”?'))return;
+   saveList(rows.filter(x=>x.id!==r.id));if(editing===r.id)editName(null);
+   listNames();$('feedback').textContent='Removed '+r.name+'.'
+  }
+ }
+}
+$('manageNames').onclick=()=>{
+ $('scope').textContent=p().title+' · Matches full names and individual words, ignoring case and accents.';
+ $('search').value='';editName(null);listNames();$('namesDialog').showModal()
+};
+$('search').oninput=listNames;
+$('stopEdit').onclick=()=>editName(null);
+$('done').onclick=()=>$('namesDialog').close();
+$('nameForm').onsubmit=e=>{
+ e.preventDefault();
+ const input=split($('entry').value),note=$('reason').value.trim(),rows=blocked();
+ if(!input.length||input.some(name=>!norm(name))||editing&&input.length!==1){
+  $('feedback').textContent=editing?'Enter one valid name.':'Enter valid names.';return
+ }
+ const ids=new Set(rows.filter(r=>r.id!==editing).map(r=>r.id)),added=[];
+ for(const name of input){
+  const id=norm(name);if(ids.has(id))continue;
+  ids.add(id);added.push({id,name,note})
+ }
+ if(!added.length){$('feedback').textContent='Already blocked. Edit the existing entry to change its note.';return}
+ const message=editing?'Saved '+added[0].name+'.':'Added '+added.length+'.'+(input.length>added.length?' Skipped '+(input.length-added.length)+' duplicates.':'');
+ saveList([...rows.filter(r=>r.id!==editing),...added]);
+ editName(null);$('search').value='';listNames();$('entries').scrollTop=0;$('feedback').textContent=message
+};
+function generate(single=false){
+ $('err').textContent='';
+ try{
+ const n=Number(p().count);if(!Number.isInteger(n)||n<1||n>50)throw Error('Choose 1 to 50 sheets.');
+ const deal=dealer(single?currentNames():[]);
+ if(single)batch[index]=make(deal);else{batch=Array.from({length:n},()=>make(deal));index=0}
+ dirty=false;$('status').textContent='Names are unique within each sheet.';render()
+ }catch(e){$('err').textContent=e.message;if(!single){dirty=true;render()}}
+}
+function buttons(){
+ estimate();
+ $('prev').disabled=index===0;$('next').disabled=index>=batch.length-1;
+ $('print').disabled=$('roll').disabled=dirty||!batch.length;
+ $('position').textContent=batch.length?'Sheet '+(index+1)+' of '+batch.length:'No sheets'
+}
+function el(parent,tag,cls='',text=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e}
+function choices(parent,a){const span=el(parent,'span');a.forEach((s,i)=>{if(i)el(span,'em','','·');span.append(s)})}
+function render(){
+ const a4=p().size==='A4';
+ const two=twoUp();
+ $('pages').classList.toggle('two',two);
+ const [width,height]=a4?[210,297]:[215.9,279.4];
+ const w=two?width:height,h=two?height/2:width;
+ $('paper').textContent='@page{size:'+p().size+(two?' portrait':' landscape')+';margin:0}:root{--ratio:'+w+'/'+h+';--width:'+(w-.3)+'mm;--height:'+(h-.25)+'mm}';
+ $('pages').replaceChildren();
+ for(const s of batch){
+ const page=el($('pages'),'article');el(page,'div','title','Social Fabric');
+ const group=el(page,'div','group');
+ s.groups.forEach((a,i)=>{let d=el(group,'div');el(d,'b','',['Bond','Occasion','Impulse','Detail'][i]);choices(d,a)});
+ const mesh=el(page,'div','mesh');
+ for(let i=0;i<6;i++){
+ if(i%2){let r=el(mesh,'div','tie');choices(r,s.ties.slice((i-1)*1.5,(i+1)*1.5));el(r,'i')}
+ let d=el(mesh,'div','person');for(const j of [2*i,2*i+1]){
+ const x=s.pairs[j],line=el(d,'span'),btn=el(line,'button','name',x.name);
+ btn.title='Block '+x.name+' in this campaign';btn.onclick=()=>{index=batch.indexOf(s);show();reserve(s,j)};btn.disabled=dirty;
+ el(line,'em','','—');el(line,'small','',x.type)
+ }el(d,'i');el(d,'i')
+ }
+ }show()
+}
+function fit(){for(const s of document.querySelectorAll('article.active span,article.paired span')){
+ s.style.fontSize='';let k=100;while(s.scrollWidth>s.clientWidth+1&&k>35){k-=3;s.style.fontSize=k+'%'}
+}}
+function show(){
+ [...$('pages').children].forEach((e,i)=>{
+  e.classList.toggle('active',i===index);
+  e.classList.toggle('paired',twoUp()&&i===(index^1))
+ });buttons();fit()
+}
+window.onresize=fit;
+$('prev').onclick=()=>{index--;show()};$('next').onclick=()=>{index++;show()};
+$('generate').onclick=()=>generate();$('roll').onclick=()=>generate(true);
+window.onbeforeprint=()=>{for(const a of $('pages').children)a.classList.add('active');fit()};
+window.onafterprint=show;
+$('print').onclick=()=>window.print();
+function download(v,type){const a=document.createElement('a');if(v.custom?.some(x=>x.credit))v={...v,credit};a.download='Social Fabric - '+v.title+' - '+type+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('template').onclick=()=>download(pack(),'collection');$('save').onclick=()=>download(p(),'profile');
+let importing;
+for(const id of ['load','restore'])$(id).onclick=()=>{importing=id;$('file').value='';$('file').click()};
+const str=s=>typeof s==='string'&&!!s.trim(),list=(a,n,max=30)=>Array.isArray(a)&&a.every(x=>str(x)&&x.length<=max)&&new Set(a).size>=n;
+function valid(v){return str(v.title)&&list(v.names,12)&&list(v.mix,1)&&(!v.byType||Object.values(v.byType).every(a=>list(a,1)))&&Object.keys(base).every(k=>list(v[k],k==='ties'?9:3))}
+$('file').onchange=async e=>{
+ try{
+ const v=JSON.parse(await e.target.files[0].text());
+ if(importing==='load'){
+ if(!valid(v))throw Error();
+ while(packs().some(x=>x.title===v.title))v.title+=' copy';
+ p().custom.push(v);p().pack=packs().length-1;p().mix=v.mix.join(', ');sync()
+ }else{
+ migrateLayers(v);
+ if(!['None',...Object.keys(settings)].includes(v.setting)||(v.factions!==undefined&&!list(v.factions,0))||!str(v.title)||!Array.isArray(v.custom)||!v.custom.every(valid)||!Number.isInteger(v.pack)||v.pack<0||v.pack>=builtins.length+v.custom.length||!['Letter','A4'].includes(v.size)||!['None',...Object.keys(extras)].includes(v.extra)||typeof v.mix!=='string'||typeof v.block!=='string'||!['string','number'].includes(typeof v.count)||typeof v.near!=='boolean')throw Error();
+ add(v)
+ }
+ }catch{$('err').textContent='Could not load file. Check the JSON against an exported example. Collections need 12 names, 1 mix entry, 9 ties and 3 choices per group. Keep entries under 31 characters.'}
+};
+sync()
+</script></html>
