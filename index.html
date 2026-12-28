@@ -18,8 +18,9 @@ dialog{border:0;border-radius:10px;color:inherit;width:min(535px,95vw);padding:2
 @media screen{#pages.two{max-width:730px;margin:auto}.two article.paired{display:grid}.two article.active{box-shadow:inset 3px 0 #10645b}.two article:nth-child(even){border-top:1px dashed #acb9b6}}
 @media print{#pages.two article:nth-child(odd){break-after:auto}#pages.two article:nth-child(even){border-top:.45pt dashed #bcc7c3}}
 @media print{header,aside,nav,footer,dialog[open],section>p,#err{display:none}body,main,section,#pages{display:block;margin:0;padding:0;background:white;max-width:none}#pages{width:var(--width)}article,article:not(.active){display:grid;box-shadow:none;break-inside:avoid;break-after:page;height:var(--height);aspect-ratio:auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}article:last-child{break-after:auto}}
+header a{color:white;font-size:14px;font-weight:600;text-underline-offset:4px;margin-left:12px}header a:hover{color:#ffbd99}@media(max-width:850px){header a{margin-left:auto}}
 </style>
-<header><svg width="43" height="40" viewBox="0 0 44 40" fill="none" stroke-width="3"><path stroke="#ffb38c" d="M2 8C19 8 23 32 42 32M2 20C20 20 26 8 42 8"/><path stroke="white" d="M2 32C21 32 20 8 29 8M13 8Q24 20 42 20"/></svg><strong>Social Fabric</strong><small>Beta</small><span>Printable NPC worksheets</span></header>
+<header><svg width="43" height="40" viewBox="0 0 44 40" fill="none" stroke-width="3"><path stroke="#ffb38c" d="M2 8C19 8 23 32 42 32M2 20C20 20 26 8 42 8"/><path stroke="white" d="M2 32C21 32 20 8 29 8M13 8Q24 20 42 20"/></svg><strong>Social Fabric</strong><small>Beta</small><span>Printable NPC worksheets</span><a href="https://github.com/zymsys/social-fabric" target="_blank" rel="noopener noreferrer" aria-label="Social Fabric repository on GitHub">GitHub ↗</a></header>
 <main><aside><h2>Campaign</h2>
 <select id=profile aria-label="Campaign"></select>
 <div class=row style="margin-top:8px"><button id=create>New campaign</button><button id=rename>Manage…</button></div>
